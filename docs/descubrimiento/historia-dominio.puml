@@ -1,0 +1,38 @@
+@startuml
+
+title Historia de Dominio: Reserva de Turnos en Biblioteca
+
+' --- Actores ---'
+actor "Estudiante"
+actor "Personal de Biblioteca"
+
+' --- Objetos de trabajo ---'
+rectangle "Solicitud de Turno"
+rectangle Disponibilidad
+rectangle Sala
+rectangle Turno
+
+' --- Flujo de interacciones (happy path) ---'
+
+Estudiante --> "Solicitud de Turno" : identifica tipo de turno
+Estudiante --> "Solicitud de Turno" : solicita turno\n(fecha y horario)
+
+"Personal de Biblioteca" --> "Solicitud de Turno" : recibe solicitud
+
+"Personal de Biblioteca" --> Disponibilidad : consulta disponibilidad
+Disponibilidad --> Sala : verifica sala
+
+"Personal de Biblioteca" --> Turno : registra turno
+
+Turno --> Estudiante : notifica confirmación
+
+' --- Nota de recorte ---'
+note right of Turno
+  - Turnos individuales únicamente
+  - Sin penalizaciones
+  - Sin validación de identidad
+  - Sin prioridades
+  - Sin límites definidos
+end note
+
+@enduml
