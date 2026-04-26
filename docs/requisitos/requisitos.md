@@ -1,8 +1,5 @@
 # Requisitos
 
-Este documento consolida la evidencia de descubrimiento del ejercicio 1.
-Todavía no escribas historias de usuario ni escenarios Gherkin acá: eso se trabaja en el ejercicio 2.
-
 ## Objetivo y alcance
 
 ### Problema u oportunidad
@@ -25,10 +22,7 @@ Todavía no escribas historias de usuario ni escenarios Gherkin acá: eso se tra
 ### Fuera de alcance
 
 - Turnos grupales
-- Cancelaciones y penalizaciones
-- Validación de identidad del estudiante
-- Priorización de turnos
-- Límites de turnos por usuario
+- Gestión de penalizaciones automáticas por inasistencia
 
 ### Supuestos relevantes
 
@@ -36,6 +30,11 @@ Todavía no escribas historias de usuario ni escenarios Gherkin acá: eso se tra
 - El sistema sera la unica fuente de reserva de turnos.
 - El personal de la biblioteca es responsable de gestionar, validar y supervisar las reservas.
 - Algunas reservas pueden requerir validación manual del personal.
+- Se asume que la asignación de turnos se realiza por orden de reserva y disponibilidad, sin priorización por tipo de usuario.
+- Se asume que no existe un límite automático de turnos por usuario o sala, aunque puede ser controlado manualmente por el personal.
+- Se asume que la identidad del usuario ya fue validada por un sistema institucional externo.
+- Se asume que algunas reservas requieren validación manual dependiendo del tipo de turno.
+- Se asume que el sistema puede integrarse con un sistema institucional para autenticación de usuarios.
 
 ## Requisitos funcionales
 
@@ -46,7 +45,10 @@ Cada requisito funcional debe describir comportamiento observable del sistema, n
 | RF-02 | el sistema debe mostrar la disponibildad antes de reservar | permite que el usuario conozca las posibilidades de reseva | Entrevista P01 |
 | RF-03 | El sistema debe asignar un estado a cada reserva (pendiente, confirmada). | Permite seguimiento del estado del turno. | Entrevista P12 |
 | RF-04 | El sistema debe evitar la reserva de turnos en horarios no disponibles. | Garantiza consistencia en la disponibilidad. | Entrevista P10 |
-| RF-05 | El sistema debe permitir al personal confirmar o validar reservas. | permite mayor control de turnos |Entrevista P12 |
+| RF-05 | El sistema debe permitir al personal confirmar o validar reservas. | permite mayor control de turnos | Entrevista P12 |
+| RF-06 | El sistema debe permitir la cancelación de turnos bajo las condiciones definidas por la biblioteca. | Permite al usuario gestionar sus reservas y libera disponibilidad. |Entrevista P24 |
+| RF-07 | El sistema debe integrarse con un sistema institucional para autenticar usuarios. | Evita la gestión local de identidades y asegura consistencia con el sistema institucional. |Entrevista P24 |
+| RF-08 | El sistema debe determinar automáticamente si una reserva requiere validación manual según el tipo de turno. | Permite diferenciar flujos automáticos y manuales en la gestión de reservas. | Entrevista P23 |
 
 ## Requisitos no funcionales
 
@@ -61,6 +63,11 @@ Cada requisito funcional debe describir comportamiento observable del sistema, n
 | RN-01 | Una reserva debe registrarse correctamente para ser considerada válida. | Asegura trazabilidad de turnos. | Entrevista P13 |
 | RN-02 | La capacidad de las salas limita la cantidad de reservas. | Controla cantidad de usuarios por turno. | Entrevista P12 |
 | RN-03 | La disponibilidad depende del tipo de turno y del recurso. | Afecta lógica de asignación de turnos. | Entrevista P12 |
+| RN-04 | Los turnos se asignan por orden de reserva según disponibilidad. | Define lógica central del sistema | Entrevista P21 |
+| RN-05 | Algunas reservas requieren validación manual según el tipo de turno. | Introduce flujo alternativo | Entrevista P23 |
+| RN-06 | La identidad del usuario se valida a través de un sistema institucional externo. | Evita gestión de identidad propia | Entrevista P23 |
+| RN-07 | El usuario puede cancelar un turno dentro de ciertas condiciones definidas por la biblioteca. | Impacta gestión de reservas | Entrevista P24 |
+| RN-08 | Las políticas de cancelación y penalización son definidas por la coordinación de la biblioteca. | Define responsabilidad | Entrevista P24 |
 
 ## Trazabilidad a entrevista
 

@@ -1,10 +1,5 @@
 # Historia de dominio
 
-Archivos companion esperados:
-
-- `docs/descubrimiento/historia-dominio.egn` o `docs/descubrimiento/historia-dominio.puml`
-- `docs/descubrimiento/historia-dominio.svg` o `docs/descubrimiento/historia-dominio.png`
-
 ## Escenario elegido
 
 - Un estudiante reserva un turno en la biblioteca.
@@ -25,20 +20,20 @@ Archivos companion esperados:
 
 ## Objetos de trabajo
 
-- Turno.
-- Disponibilidad.
-- Sala.
 - Solicitud de turno.
+- Agenda de turnos.
+- Sala de estudio.
+- Confirmación de turno.
 
 ## Historia paso a paso
 
 ![Historia de dominio](historia-dominio.png)
 
-1. El estudiante identifica el tipo de turno que necesita.
-2. El estudiante solicita un turno indicando horario y fecha.
-3. El personal de biblioteca verifica la disponibilidad.
-4. Si hay disponibilidad, el personal de biblioteca registra el turno.
-5. El personal de biblioteca informa al estudiante la confirmación del turno.
+1. El estudiante completa los datos de la solicitud de turno.
+2. El personal de biblioteca recibe la solicitud de turno.
+3. El personal de biblioteca consulta la agenda de turnos.
+4. El personal de biblioteca verifica la disponibilidad de la sala de estudio.
+5. El personal de biblioteca registra el turno y genera la confirmación de turno que es enviada al estudiante.
 
 ## Dudas y supuestos
 

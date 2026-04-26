@@ -43,13 +43,10 @@
 
 ## Compromisos asumidos
 
-- Automatizar la notificacion de cualquier informacion de los turnos.
-- Crear un registro centralizado de turnos utilizados y cancelados para mantener un historial confiable.  
-- Implementar un sistema automatizado que minimice superposiciones y errores en la gestión de turnos. 
-- Permitir modificaciones de turnos de forma clara y trazable, evitando la necesidad de cancelar y volver a crear la reserva manualmente.  
-- Proporcionar herramientas al personal para consultar rápidamente la disponibilidad y estado de todos los turnos.  
-- Crear alertas y recordatorios automáticos para los usuarios sobre sus turnos próximos.
-- Establecer penalizacion para aquellas personas que cancelen turnos.
+- Se revisarán posibles reglas de cancelación y penalización por inasistencia.
+- Se analizará cómo gestionar la disponibilidad de salas según capacidad y tipo de turno.
+- Se evaluará la necesidad de notificaciones automáticas para los usuarios.
+- Se definirá si es necesaria la validación de identidad para confirmar turnos.
 
 ## Pendientes
 

@@ -112,9 +112,9 @@
       }
 
       .frame {
-        min-height: calc(100vh - 48px);
+        height: calc(100vh - 48px);
         border-radius: 24px;
-        overflow: hidden;
+        overflow: auto;
         border: 1px solid var(--panel-border);
         background: linear-gradient(180deg, rgba(15, 23, 42, 0.96), rgba(2, 6, 23, 0.96));
       }
@@ -144,16 +144,30 @@
         <div class="eyebrow">Storybook HTML</div>
         <h1>Boceto trazable al ejercicio 2</h1>
         <p class="muted">
-          Usá este scaffold para crear stories que representen pantallas, estados y transiciones del recorrido principal.
-          Cada story debe quedar alineada con una historia priorizada y con su `HU-xx.feature` correspondiente.
+          Cada vista representa una funcionalidad del sistema de turnos (reserva, consulta de disponibilidad y administración), 
+          alineada con las historias de usuario definidas para el TP.
         </p>
         <ul class="story-list">
           <li>
             <a href="./src/HU-01-reserva.html">
-              <strong>HU-01 Boceto de reserva</strong>
-              <span class="muted">Punto de partida para completar el happy path sin cerrar decisiones de diseño.</span>
+              <strong>HU-01 Reserva de turno</strong>
+              <span class="muted">reserva de turnos con confirmación de disponibilidad.</span>
             </a>
           </li>
+          <li>
+            <a href="./src/HU-03-disponibilidad.html">
+              <strong>HU-03 Disponibilidad</strong>
+              <span class="muted">Consulta de turnos disponibles por fecha.</span>
+            </a>
+          </li>
+
+          <li>
+            <a href="./src/HU-04-admin-reservas.html">
+              <strong>HU-04 Administración</strong>
+              <span class="muted">Gestión y cancelación de reservas activas.</span>
+            </a>
+          </li>
+
           <li>
             <a href="./src/story-template.html">
               <strong>Story template</strong>

@@ -1,0 +1,36 @@
+@startuml
+
+class Estudiante {
+  legajo
+  nombre
+}
+
+class Biblioteca {
+  nombre
+}
+
+class Sala {
+  nombre
+  capacidad
+}
+
+class Turno {
+  fechaHoraInicio
+  fechaHoraFin
+  tipo
+}
+
+class Reserva {
+  codigo
+  estado
+  fechaCreacion
+  tipoConfirmacion
+}
+
+Biblioteca "1" -- "1..N" Sala
+Sala "1" -- "1..N" Turno
+
+Estudiante "1" -- "0..N" Reserva
+Turno "1" -- "0..1" Reserva
+
+@enduml
