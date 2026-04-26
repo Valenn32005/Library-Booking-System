@@ -1,19 +1,14 @@
 # Interesados
 
-Archivos companion esperados:
-
-- `docs/descubrimiento/interesados.drawio` o `docs/descubrimiento/interesados.puml`
-- `docs/descubrimiento/interesados.svg` o `docs/descubrimiento/interesados.png`
-
 ## Sistema analizado
 
 - Sistema de reservas de turnos de la biblioteca universitaria.
 
 ## Criterio de capas
 
-- `Our System`: Sistema bibliotecario que gestiona reservas, cancelaciones y notificaciones. 
-- `Containing System`: Sistemas existentes de la biblioteca o la universidad que interactúan indirectamente (registro de usuarios, control de acceso, sistemas de notificación). 
-- `Wider Environment`: Comunidad universitaria, estudiantes, personal docente y administrativo que dependen de los turnos de la biblioteca para sus actividades.
+- `Our System`: Sistema de reservas de turnos de la biblioteca universitaria.
+- `Containing System`: Actores que interactúan directamente con el sistema (estudiantes y personal de biblioteca).
+- `Wider Environment`: Actores y entidades externas que influyen o se ven afectados indirectamente por el sistema.
 
 
 ## Resumen del modelo
@@ -24,13 +19,13 @@ Archivos companion esperados:
 
 ![Diagrama de interesados](./interesados.png)
 
-| ID | Interesado | Capa | Relación con el sistema| Justificación| Estado|
-| I-01 | Estudiantes / Usuarios          | Our System       | Reservan turnos, reciben notificaciones | Principal beneficiario del sistema; interactúa directamente con reservas.   | explícito |
-| I-02 | Personal de biblioteca          | Our System       | Gestiona turnos, confirma reservas       | Actor central en el proceso; maneja disponibilidad y cambios manuales.       | explícito |
-| I-03 | Coordinación / Responsable       | Our System       | Supervisa operación y estadísticas       | Necesita control sobre funcionamiento y reportes de uso de turnos.           | explícito |
-| I-04 | Sistema de notificaciones       | Containing System| Envía confirmaciones y recordatorios    | Sistema externo que apoya al Our System en la comunicación con usuarios.    | inferido  |
-| I-05 | Sistema de registro de usuarios | Containing System| Proporciona identidad y datos del usuario | Necesario para validar y autenticar reservas.                                | inferido  |
-| I-06 | Comunidad universitaria         | Wider Environment| Indirectamente afectada                  | Usuarios no registrados que dependen de disponibilidad de recursos.          | inferido  |
+| ID | Interesado | Capa | Relación con el sistema | Justificación | Estado |
+| --- | --- | --- | --- | --- | --- |
+| I-01 | Estudiantes | Our System | Reservan turnos y reciben notificaciones | Interactúan directamente con el sistema | explícito |
+| I-02 | Personal de biblioteca | Our System | Gestiona turnos y confirma reservas | Opera el sistema y administra disponibilidad | explícito |
+| I-03 | Coordinación | Our System | Supervisa la operación del servicio | Define lineamientos y necesidades del sistema | explícito |
+| I-04 | Comunidad universitaria | Wider Environment | Indirectamente afectada | Depende de la disponibilidad de recursos | inferido |
+| I-05 | Administración de la universidad | Wider Environment | Define políticas institucionales generales | Puede influir en reglas como prioridades, penalizaciones o uso de recursos | inferido |
 
 ## Cobertura faltante
 

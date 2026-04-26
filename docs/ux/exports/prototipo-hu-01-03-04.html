@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Export congelado - Sistema de Turnos (HU-01, HU-03, HU-04)</title>
+
+  <style>
+    body {
+      font-family: Inter, system-ui, sans-serif;
+      background: #0b1120;
+      color: #e2e8f0;
+      margin: 0;
+      padding: 24px;
+    }
+
+    section {
+      border: 1px solid rgba(148,163,184,0.2);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 20px;
+      background: rgba(15,23,42,0.6);
+    }
+
+    h1, h2, h3 {
+      margin-top: 0;
+    }
+
+    .ok { color: #86efac; font-weight: 600; }
+    .error { color: #fca5a5; font-weight: 600; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+
+    th, td {
+      border: 1px solid rgba(148,163,184,0.2);
+      padding: 8px;
+      text-align: left;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>Export congelado del prototipo - Sistema de Turnos Biblioteca</h1>
+<p>Vista estática del sistema integrado con HU-01, HU-03 y HU-04.</p>
+
+<hr>
+
+<!-- ================= HU-01 ================= -->
+<section>
+  <h2>HU-01 - Reservar turno</h2>
+  <p><b>Historia:</b> Como estudiante quiero reservar un turno de forma digital para asegurar disponibilidad confirmada sin depender del personal.</p>
+
+  <h3>Flujo principal</h3>
+  <p>Estado inicial: estudiante sin turno asignado</p>
+  <p>Acción: selecciona fecha, sala y horario</p>
+  <p>Sistema: valida disponibilidad del turno</p>
+
+  <p><b>Resultado:</b> <span class="ok">Turno reservado correctamente</span></p>
+  <p><b>Código:</b> RES-20260427-1000</p>
+
+  <h4>Estado alternativo</h4>
+  <p class="error">✖ No hay disponibilidad para el horario seleccionado</p>
+</section>
+
+<hr>
+
+<!-- ================= HU-03 ================= -->
+<section>
+  <h2>HU-03 - Consultar disponibilidad</h2>
+  <p><b>Historia:</b> Como estudiante quiero consultar la disponibilidad de turnos para una fecha específica.</p>
+
+  <h3>Flujo principal</h3>
+  <p>Estado inicial: estudiante sin consulta realizada</p>
+  <p>Acción: selecciona una fecha</p>
+  <p>Sistema: busca turnos disponibles</p>
+
+  <h3>Resultado</h3>
+  <ul>
+    <li class="ok">09:00 - 10:00 disponible</li>
+    <li class="ok">11:00 - 12:00 disponible</li>
+  </ul>
+
+  <h4>Estado alternativo</h4>
+  <p class="error">No hay turnos disponibles para la fecha seleccionada</p>
+</section>
+
+<hr>
+
+<!-- ================= HU-04 ================= -->
+<section>
+  <h2>HU-04 - Administración de reservas</h2>
+  <p><b>Historia:</b> Como personal de biblioteca quiero gestionar reservas activas para supervisarlas o cancelarlas.</p>
+
+  <h3>Reservas activas</h3>
+
+  <table>
+    <tr>
+      <th>Código</th>
+      <th>Usuario</th>
+      <th>Sala</th>
+      <th>Horario</th>
+      <th>Estado</th>
+    </tr>
+    <tr>
+      <td>RES-20260427-1000</td>
+      <td>Juan Pérez</td>
+      <td>Sala 2</td>
+      <td>10:00 - 11:00</td>
+      <td>Confirmada</td>
+    </tr>
+  </table>
+
+  <p>Acción: cancelar reserva</p>
+
+  <p><b>Resultado:</b> <span class="ok">Reserva cancelada correctamente</span></p>
+
+  <h4>Estado alternativo</h4>
+  <p class="error">✖ No se puede cancelar: conflicto de estado</p>
+</section>
+
+<hr>
+
+<p><b>Fin del export congelado</b></p>
+
+</body>
+</html>

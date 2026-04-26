@@ -249,6 +249,55 @@
 
 - Para reducir consultas manuales, se podría notificar automáticamente a los usuarios información como la confirmación de la reserva, recordatorios del turno próximo (fecha y hora), cambios o cancelaciones de su turno, disponibilidad de horarios alternativos si su solicitud no puede ser atendida, y cualquier requerimiento de validación o confirmación por parte del personal. Esto disminuiría la necesidad de que los estudiantes llamen o consulten en persona y reduciría errores.
 
+### P21
+
+**Pregunta**
+
+- ¿Existen turnos prioritarios para ciertos tipos de usuarios (por ejemplo, estudiantes, docentes o personal), y cómo se define esa prioridad en la asignación de turnos?
+
+**Respuesta**
+
+- Como personal de biblioteca, hoy no manejamos turnos prioritarios por tipo de usuario. La asignación es más bien por orden de reserva y disponibilidad del recurso.
+Sí te diría, como suposición, que a futuro podría interesar dar prioridad a docentes o a ciertos casos, pero actualmente no hay una regla formal que cambie el orden según si sos estudiante, docente o personal.
+
+### P22
+
+**Pregunta**
+
+- ¿Existe un límite de turnos activos por usuario o por sala? En caso afirmativo, ¿cómo se define y aplica ese límite?
+
+**Respuesta**
+
+- Como coordinación, hoy no tenemos un límite formal definido ni por usuario ni por sala en el sistema actual. Es bastante flexible y depende del criterio del personal cuando detecta abusos o saturación.
+Como suposición, sí hay una intención de poner algún tope, por ejemplo evitar que una misma persona bloquee muchos turnos o una sala completa, pero hoy no está reglado ni automatizado.
+
+### P23
+
+**Pregunta**
+
+- ¿Las reservas se confirman automáticamente o requieren validación del personal? ¿Se necesita verificar la identidad del usuario al solicitar o confirmar un turno?
+
+**Respuesta**
+
+- Como personal de biblioteca, depende del tipo de turno. Algunos se confirman automáticamente si hay disponibilidad clara, pero otros sí requieren validación nuestra, por ejemplo para uso de salas o casos especiales.
+
+Sobre la identidad, no la verificamos manualmente en cada turno. Se asume que ya está validada por el sistema institucional al momento de reservar, así que confiamos en eso. En mostrador, igual solemos pedir algún dato para corroborar la reserva.
+
+### P24
+
+**Pregunta**
+
+- ¿Existen políticas de cancelación o penalización por inasistencia? ¿Quién las define? ¿El sistema debe integrarse con otros sistemas de la universidad para gestionar usuarios o turnos?
+
+**Respuesta**
+
+- Como responsable del servicio, hay una regla básica: el usuario puede cancelar, pero no siempre hasta último momento. No está muy formalizado qué pasa si no se presenta; hoy queda más en seguimiento manual que en una penalización automática.
+
+Las políticas las define la coordinación de la biblioteca, no el sistema en sí.
+
+Sobre integración, sí usamos un sistema institucional para autenticar usuarios. No gestionamos identidades propias, eso ya viene dado por la universidad.
+
+
 ## Dudas pendientes
 
 - Confirmar si la biblioteca tiene límites internos de turnos por usuario o por sala.
