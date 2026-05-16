@@ -41,6 +41,7 @@
 Cada requisito funcional debe describir comportamiento observable del sistema, no una decisión de implementación.
 
 | ID | Descripción | Justificación o valor | Evidencia o fuente |
+| --- | --- | --- | --- |
 | RF-01 | El sistema debe permitir al usuario solicitar un turno indicando fecha y horario. | permite darle estructura al proceso de reserva | Entrevista P02 |
 | RF-02 | El sistema debe permitir consultar la disponibilidad de salas para una fecha determinada. | permite que el usuario conozca las posibilidades de reseva | Entrevista P01 |
 | RF-03 | El sistema debe asignar un estado a cada reserva (pendiente, confirmada, cancelada). | Permite seguimiento del estado del turno. | Entrevista P12 |
@@ -52,6 +53,7 @@ Cada requisito funcional debe describir comportamiento observable del sistema, n
 ## Requisitos no funcionales
 
 | ID | Categoría | Descripción | Criterio de verificación | Evidencia o fuente |
+| --- | --- | --- | --- | --- |
 | RNF-01 | usabilidad | El sistema debe ser facil de usar para el usuario | Usuarios pueden completar una reserva sin asistencia. | Entrevista P18. |
 | RNF-02 | Confiabilidad | El usuario debe evitar tener inconsistencias | Usuarios deben poder usar el sistema y que no hayan fallas | Entrevista P01 |
 | RNF-03 | Notificaciones | El sistema debe enviar notificaciones de forma confiable. | Usuarios reciben confirmación del turno. | Entrevista P20 |
@@ -59,6 +61,7 @@ Cada requisito funcional debe describir comportamiento observable del sistema, n
 ## Reglas de negocio
 
 | ID | Regla | Impacto en el sistema | Evidencia o fuente |
+| --- | --- | --- | --- |
 | RN-01 | Una reserva debe registrarse correctamente para ser considerada válida. | Asegura trazabilidad de turnos. | Entrevista P13 |
 | RN-02 | La capacidad de las salas limita la cantidad de reservas. | Controla cantidad de usuarios por turno. | Entrevista P12 |
 | RN-03 | Un turno está disponible si existe capacidad en la sala para el horario solicitado. | Afecta lógica de asignación de turnos. | Entrevista P12 |
@@ -69,6 +72,7 @@ Cada requisito funcional debe describir comportamiento observable del sistema, n
 ## Trazabilidad a entrevista
 
 | ID requisito | Evidencia en entrevista o minuta | Interesado o historia relacionada | Observaciones |
+| --- | --- | --- | --- |
 | RF-01 | Entrevista P02 | usuario | el usuario hace la reserva ingresando datos del turno |
 | RF-02 | Entrevista P05 | personal | Problema: realizan tareas de forma manual |
 | RF-03 | Entrevista P01 | personal | Problema: registros dispersos |
@@ -79,6 +83,7 @@ Cada requisito funcional debe describir comportamiento observable del sistema, n
 ## Dudas abiertas
 
 | ID | Duda | Impacto | Próxima acción |
+| --- | --- | --- | --- |
 | D-01 | ¿Existe límite máximo de reservas activas por usuario? | Puede afectar reglas de negocio futuras | Consultar en próxima entrevista |
 | D-02 | ¿Cuáles son exactamente las políticas de cancelación (tiempo límite)? | Define RN-06 con precisión | Consultar en próxima entrevista |
 
