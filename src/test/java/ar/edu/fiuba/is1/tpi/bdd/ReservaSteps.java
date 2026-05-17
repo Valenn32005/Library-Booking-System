@@ -189,6 +189,37 @@ public class ReservaSteps {
             });
   }
 
+  @Dado(
+      "que existe una reserva {string} confirmada en la sala {string} el día {string} de"
+          + " {int}:{int} a {int}:{int}")
+  public void existeReservaConfirmada(
+      String codigoReserva,
+      String salaNombre,
+      String fechaStr,
+      int hIni,
+      int mIni,
+      int hFin,
+      int mFin) {
+    LocalDate fecha = LocalDate.parse(fechaStr, FECHA_FMT);
+    LocalDateTime inicio = LocalDateTime.of(fecha, LocalTime.of(hIni, mIni));
+    LocalDateTime fin = LocalDateTime.of(fecha, LocalTime.of(hFin, mFin));
+    Turno turno = new Turno(salaNombre, inicio, fin);
+    turnoRepository.guardar(turno);
+    turno.ocupar();
+    Reserva reserva =
+        new Reserva(
+            codigoReserva,
+            new Estudiante("00000", "Juan Pérez"),
+            turno,
+            TipoConfirmacion.AUTOMATICA);
+    reservaRepository.guardar(reserva);
+  }
+
+  @Dado("que la reserva {string} fue cancelada previamente")
+  public void reservaFueCanceladaPreviamente(String codigoReserva) {
+    reservaRepository.buscarPorCodigo(codigoReserva).ifPresent(Reserva::cancelar);
+  }
+
   @Cuando("el estudiante {string} con legajo {string} solicita reservar ese turno")
   public void solicitarReserva(String nombre, String legajo) {
     enviarReserva(nombre, legajo);

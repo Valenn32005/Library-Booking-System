@@ -20,7 +20,8 @@ Característica: Cancelación de turnos reservados
     Entonces se rechaza la operación por reserva inexistente
 
   Escenario: Cancelación de una reserva ya cancelada
-    Dado que la reserva "RES-002" está en estado "CANCELADA"
+    Dado que existe una reserva "RES-002" confirmada en la sala "Sala 1" el día "27/04/2026" de 12:00 a 13:00
+    Y que la reserva "RES-002" fue cancelada previamente
     Cuando el estudiante "Juan Pérez" cancela la reserva "RES-002"
     Entonces se rechaza la operación porque la reserva ya está cancelada
 
@@ -32,6 +33,6 @@ Característica: Cancelación de turnos reservados
     Entonces la reserva "<reserva>" queda en estado "CANCELADA"
 
     Ejemplos:
-      | estudiante | reserva | sala   | horario            |
-      | Juan Pérez | RES-010 | Sala 1 | 09:00 a 10:00     |
-      | Ana López  | RES-011 | Sala 2 | 11:00 a 12:00     |
+      | estudiante | reserva | sala   | horario       |
+      | Juan Pérez | RES-010 | Sala 1 | 09:00 a 10:00 |
+      | Ana López  | RES-011 | Sala 2 | 11:00 a 12:00 |

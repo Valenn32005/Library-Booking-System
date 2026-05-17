@@ -30,7 +30,7 @@
   alineados con el código real; ningún diagrama muestra atajos que saltean capas.
 - Se reemplazó HU-04 por HU-09 como tercera historia priorizada, alineando el backlog,
   las features y el feedback incorporado con el alcance real de la iteración.
-
+- `Biblioteca` se mantiene en el modelo de dominio porque es parte del vocabulario del problema y organiza conceptualmente las salas; no se implementa como clase Java porque el sistema gestiona una única biblioteca fija, por lo que no hay datos que persistir ni comportamiento que modelar en esta iteración.
 
 ## Feedback incorporado
 
