@@ -118,20 +118,21 @@
         <h1>Reservar turno</h1>
 
         <p class="muted">
-          Como estudiante quiero reservar un turno de forma digital para asegurar disponibilidad confirmada sin depender del personal.
+          Como estudiante quiero reservar un turno de forma digital para asegurar
+          la disponibilidad de una sala en una fecha y horario determinados.
         </p>
 
         <div class="meta">
-          <span>Reserva de turnos</span>
-          <span>Happy path</span>
+          <span>Gestión de reservas</span>
           <span>Validación de disponibilidad</span>
+          <span>Confirmación automática</span>
         </div>
       </header>
 
       <section class="grid">
 
         <section class="card half">
-          <h2>Pantalla</h2>
+          <h2>Pantalla de reserva</h2>
 
           <form>
             <label>Fecha</label>
@@ -154,31 +155,31 @@
         </section>
 
         <section class="card half">
-          <h2>Estados y transiciones</h2>
+          <h2>Estados y validaciones</h2>
           <ul>
-            <li><b>Estado inicial:</b> estudiante sin turno asignado</li>
+            <li><b>Estado inicial:</b> estudiante sin reserva</li>
             <li><b>Acción:</b> selecciona fecha, sala y horario</li>
-            <li><b>Sistema:</b> valida disponibilidad del turno</li>
-            <li><b>Estado final:</b> turno reservado o rechazo por falta de disponibilidad</li>
+            <li><b>Sistema:</b> valida fecha y disponibilidad del turno</li>
+            <li><b>Estado final:</b> reserva confirmada o rechazada</li>
           </ul>
 
           <hr />
 
           <p class="ok">
-            ✔ Turno reservado correctamente - Código: RES-20260427-1000
+            ✔ Reserva confirmada — Código: RES-20260427-1000
           </p>
 
           <p class="error">
-            ✖ No se pudo completar la reserva: no hay disponibilidad para el horario seleccionado.
+            ✖ Reserva rechazada: el turno no está disponible o la fecha es inválida.
           </p>
         </section>
 
         <section class="card">
-          <h2>Consistencia</h2>
+          <h2>Consistencia y trazabilidad</h2>
           <ul>
-            <li>Historia: HU-01</li>
-            <li>Feature: HU-01.feature</li>
-            <li>Dominio: Gestión de turnos</li>
+            <li>Historia de Usuario: HU-01</li>
+            <li>Feature BDD: HU-01.feature</li>
+            <li>Dominio: Gestión de reservas de biblioteca</li>
             <li>Sistema: Biblioteca</li>
           </ul>
         </section>

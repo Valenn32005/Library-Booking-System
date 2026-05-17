@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>HU-04 - Administración de reservas</title>
+    <title>HU-09 - Cancelación de turnos reservados</title>
 
     <style>
       :root {
@@ -15,7 +15,7 @@
         --muted: #94a3b8;
         --accent: #22c55e;
         --danger: #ef4444;
-        --chip: rgba(34, 197, 94, 0.14);
+        --chip: rgba(239, 68, 68, 0.14);
       }
 
       * { box-sizing: border-box; }
@@ -46,7 +46,7 @@
         padding: 6px 12px;
         border-radius: 999px;
         background: var(--chip);
-        color: #86efac;
+        color: #fecaca;
         font-size: 12px;
         font-weight: 700;
       }
@@ -88,36 +88,9 @@
         .half { grid-column: span 6; }
       }
 
-      table {
-        width: 100%;
-        border-collapse: collapse;
-        margin-top: 10px;
-      }
-
-      th, td {
-        border: 1px solid var(--surface-border);
-        padding: 8px;
-        text-align: left;
-      }
-
-      button {
-        padding: 10px 14px;
-        border-radius: 8px;
-        border: none;
-        background: var(--accent);
-        font-weight: bold;
-        cursor: pointer;
-      }
-
-      .ok {
-        color: #86efac;
-        font-weight: 600;
-      }
-
-      .danger {
-        color: var(--danger);
-        font-weight: 600;
-      }
+      .ok { color: #86efac; font-weight: 600; }
+      .danger { color: var(--danger); font-weight: 600; }
+      .warn { color: #fbbf24; font-weight: 600; }
     </style>
   </head>
 
@@ -125,70 +98,67 @@
     <article class="story">
 
       <header class="hero">
-        <div class="chip">HU-04</div>
-        <h1>Administración de reservas</h1>
+        <div class="chip">HU-09</div>
+        <h1>Cancelación de turnos reservados</h1>
 
         <p class="muted">
-          Como personal de biblioteca quiero gestionar las reservas activas para supervisarlas y cancelarlas cuando sea necesario.
+          Como estudiante quiero cancelar un turno reservado para liberar el espacio cuando no pueda asistir.
         </p>
 
         <div class="meta">
-          <span>Gestión administrativa</span>
-          <span>Cancelación de turnos</span>
-          <span>Control de reservas</span>
+          <span>Cancelación</span>
+          <span>Gestión de reservas</span>
+          <span>Liberación de capacidad</span>
+          <span>Estados de reserva</span>
         </div>
       </header>
 
       <section class="grid">
 
         <section class="card half">
-          <h2>Reservas activas</h2>
+          <h2>Cancelación de reserva</h2>
 
-          <table>
-            <thead>
-              <tr>
-                <th>Código</th>
-                <th>Estudiante</th>
-                <th>Sala</th>
-                <th>Horario</th>
-                <th>Estado</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>RES-20260427-1000</td>
-                <td>Juan Pérez</td>
-                <td>Sala 2</td>
-                <td>10:00 - 11:00</td>
-                <td class="ok">confirmada</td>
-              </tr>
-            </tbody>
-          </table>
+          <p><b>Reserva:</b> RES-001</p>
+          <p><b>Estudiante:</b> Juan Pérez</p>
+          <p><b>Sala:</b> Sala 1</p>
+          <p><b>Horario:</b> 10:00 - 11:00 (27/04/2026)</p>
+
+          <p class="ok">
+            ✔ Reserva cancelada correctamente
+          </p>
+
+          <p class="muted">
+            El sistema libera automáticamente la capacidad del turno.
+          </p>
         </section>
 
         <section class="card half">
-          <h2>Acciones y estados</h2>
+          <h2>Estados posibles</h2>
 
-          <button>Cancelar reserva</button>
+          <ul>
+            <li><b>confirmada</b> → puede cancelarse</li>
+            <li><b>cancelada</b> → no puede volver a cancelarse</li>
+            <li><b>inexistente</b> → error de operación</li>
+          </ul>
 
           <hr />
 
-          <p class="ok">
-            ✔ Reserva cancelada correctamente - Código: RES-20260427-1000
+          <p class="danger">
+            ✖ Error: la reserva no existe o no puede cancelarse
           </p>
 
-          <p class="danger">
-            ✖ No se puede cancelar la reserva: conflicto con el estado actual.
+          <p class="warn">
+            ⚠ La reserva ya se encontraba cancelada
           </p>
         </section>
 
         <section class="card">
           <h2>Consistencia</h2>
           <ul>
-            <li>Historia: HU-04</li>
-            <li>Feature: HU-04.feature</li>
+            <li>Historia: HU-09</li>
+            <li>Feature: src/test/resources/features/HU-09.feature</li>
             <li>Dominio: Gestión de turnos</li>
-            <li>Sistema: Biblioteca</li>
+            <li>Operación crítica: liberación de disponibilidad</li>
           </ul>
         </section>
 

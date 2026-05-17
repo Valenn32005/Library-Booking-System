@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>HU-03 - Consultar disponibilidad</title>
+    <title>HU-03 - Consultar disponibilidad de salas</title>
 
     <style>
       :root {
@@ -106,15 +106,15 @@
 
       <header class="hero">
         <div class="chip">HU-03</div>
-        <h1>Consultar disponibilidad</h1>
+        <h1>Consultar disponibilidad de salas</h1>
 
         <p class="muted">
-          Como estudiante quiero consultar la disponibilidad de turnos en la biblioteca para una fecha específica.
+          Como estudiante quiero consultar la disponibilidad de salas de la biblioteca para una fecha específica.
         </p>
 
         <div class="meta">
-          <span>Consulta de turnos</span>
-          <span>Disponibilidad</span>
+          <span>Consulta de salas</span>
+          <span>Disponibilidad por horario</span>
           <span>Filtrado por fecha</span>
         </div>
       </header>
@@ -122,13 +122,13 @@
       <section class="grid">
 
         <section class="card half">
-          <h2>Pantalla</h2>
+          <h2>Sistema</h2>
 
-          <h3>Turnos disponibles - 27/04/2026</h3>
+          <h3>Salas disponibles - Sala 2 - 27/04/2026</h3>
 
           <ul>
-            <li class="ok">09:00 - 10:00</li>
-            <li class="ok">11:00 - 12:00</li>
+            <li class="ok">09:00 - 10:00 disponible</li>
+            <li class="ok">11:00 - 12:00 disponible</li>
           </ul>
         </section>
 
@@ -137,15 +137,15 @@
 
           <ul>
             <li><b>Estado inicial:</b> estudiante sin consulta realizada</li>
-            <li><b>Acción:</b> selecciona una fecha</li>
-            <li><b>Sistema:</b> consulta turnos disponibles</li>
-            <li><b>Estado final:</b> lista de turnos o mensaje de no disponibilidad</li>
+            <li><b>Acción:</b> selecciona una fecha y una sala</li>
+            <li><b>Sistema:</b> consulta disponibilidad de la sala</li>
+            <li><b>Estado final:</b> lista de turnos disponibles o mensaje de no disponibilidad</li>
           </ul>
 
           <hr />
 
           <p class="empty">
-            ⚠ No hay turnos disponibles para la fecha seleccionada.
+            ❌ La fecha ingresada no es válida. Por favor seleccione una fecha correcta.
           </p>
         </section>
 
@@ -154,7 +154,7 @@
           <ul>
             <li>Historia: HU-03</li>
             <li>Feature: HU-03.feature</li>
-            <li>Dominio: Gestión de turnos</li>
+            <li>Dominio: Gestión de salas y turnos</li>
             <li>Sistema: Biblioteca</li>
           </ul>
         </section>

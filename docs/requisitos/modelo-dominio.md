@@ -28,7 +28,7 @@ Listar y citar explícitamente, como mínimo:
 - `docs/requisitos/historias-usuario.md`
 - `src/test/resources/features/HU-01.feature`
 - `src/test/resources/features/HU-03.feature`
-- `src/test/resources/features/HU-04.feature`
+- `src/test/resources/features/HU-09.feature`
 - `docs/descubrimiento/historia-dominio.md` 
 - `docs/descubrimiento/entrevista.md` 
 
@@ -38,17 +38,17 @@ Listar y citar explícitamente, como mínimo:
 | --- | --- | --- |
 | `HU-01` | creación de reservas de turnos | `src/test/resources/features/HU-01.feature`, entrevista, P01, P02, P04 |
 | `HU-03` | consulta de disponibilidad de turnos | `src/test/resources/features/HU-03.feature`, entrevista, P05, P11 |
-| `HU-04` | gestión administrativa de reservas | `src/test/resources/features/HU-04.feature`, entrevista, P01, P05 |
+| `HU-09` | cancelación de reservas | `src/test/resources/features/HU-09.feature`, entrevista |
 
 ## Entidades conceptuales
 
 | Entidad conceptual | Evidencia visible | Justificación breve |
 | --- | --- | --- |
-| `Estudiante` | `HU-01`, `HU-03`, `HU-07`| entidad persistente que representa al titular de reservas en el sistema |
-| `Reserva` | `HU-01`, `HU-04`| representa la asignación de un turno a un estudiante |
+| `Estudiante` | `HU-01`, `HU-03`| entidad persistente que representa al titular de reservas en el sistema |
+| `Reserva` | `HU-01`, `HU-09`| representa la asignación de un turno a un estudiante |
 | `Turno` | `HU-01`, `HU-03` | unidad de disponibilidad en la biblioteca |
 | `Sala` | `HU-01`, `HU-03` | recurso físico donde ocurren los turnos |
-| `Biblioteca` | `HU-04`, `HU-03` | contexto organizador del sistema |
+| `Biblioteca` | `HU-03` | contexto organizador del sistema |
 
 ## Relaciones persistidas
 
@@ -66,22 +66,22 @@ Listar y citar explícitamente, como mínimo:
 | `Estudiante` | `legajo`,`nombre`| HU-01 |
 | `Biblioteca` | `nombre`| HU-03 |
 | `Sala` | `nombre`, `capacidad` | HU-03 |
-| `Turno` | `fechaHoraInicio`, `fechaHoraFin`, `tipo`  | HU-01, HU-03 |
-| `Reserva` | `codigo`, `estado`, `fechaCreacion`, `tipoConfirmacion (automatica o manual)` | HU-01, HU-04 |
+| `Turno` | `fechaHoraInicio`, `fechaHoraFin`, `estado`  | HU-01, HU-03 |
+| `Reserva` | `codigo`, `estado`, `fechaCreacion`, `tipoConfirmacion (automatica o manual)` | HU-01 , HU-09 |
 
 ## Diagrama
 
-![Modelo de dominio](modelo-dominio.svg)
+![Modelo de dominio](modelo-dominio.png)
 
 ## Trazabilidad
 
 | Elemento del modelo | Historias / features | Evidencia adicional |
 | --- | --- | --- |
 | `Estudiante` | `HU-01`, `HU-03` | titular de reservas y consultas |
-| `Reserva` | `HU-01`, `HU-04` | creación, cancelación y confirmación de turnos |
+| `Reserva` | `HU-01` | creación, cancelación y confirmación de turnos |
 | `Turno` | `HU-01`, `HU-03` | disponibilidad y asignación |
 | `Sala` | `HU-03` | consulta de disponibilidad |
-| `Biblioteca` | `HU-03`, `HU-04` | contexto organizador del sistema |
+| `Biblioteca` | `HU-03`| contexto organizador del sistema |
 
 ## Fuera de alcance y exclusiones
 

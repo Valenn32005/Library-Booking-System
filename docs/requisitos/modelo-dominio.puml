@@ -17,7 +17,7 @@ class Sala {
 class Turno {
   fechaHoraInicio
   fechaHoraFin
-  tipo
+  estado
 }
 
 class Reserva {
@@ -27,10 +27,9 @@ class Reserva {
   tipoConfirmacion
 }
 
-Biblioteca "1" -- "1..N" Sala
-Sala "1" -- "1..N" Turno
-
-Estudiante "1" -- "0..N" Reserva
-Turno "1" -- "0..1" Reserva
+Biblioteca "1" -- "1..N" Sala : contiene
+Sala "1" -- "1..N" Turno : ofrece
+Estudiante "1" -- "0..N" Reserva : titular de
+Turno "1" -- "0..1" Reserva : asociado a
 
 @enduml
