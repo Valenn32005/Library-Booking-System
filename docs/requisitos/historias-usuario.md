@@ -20,6 +20,7 @@
 | --- | --- | --- |
 | HU-01 | Permite la creación de reservas (flujo central del sistema) | `src/test/resources/features/HU-01.feature` |
 | HU-03 | Permite consultar disponibilidad antes de reservar (@disponibilidad-salas) | `src/test/resources/features/HU-03.feature` |
+| HU-04 | Gestión centralizada de reservas por personal de biblioteca (funcionalidad clave para resolver el problema central) | `src/test/resources/features/HU-04.feature` |
 | HU-09 | Permite cancelar reservas existentes (@cancelacion-reserva) | `src/test/resources/features/HU-09.feature` |
 
 ## Criterios de calidad

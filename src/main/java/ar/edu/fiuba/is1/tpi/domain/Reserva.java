@@ -8,6 +8,7 @@ public class Reserva {
   private EstadoReserva estado;
   private final LocalDateTime fechaCreacion;
   private final TipoConfirmacion tipoConfirmacion;
+  private LocalDateTime fechaCancelacion;
   private final Estudiante estudiante;
   private final Turno turno;
 
@@ -24,11 +25,19 @@ public class Reserva {
             : EstadoReserva.PENDIENTE;
   }
 
+  public void confirmar() {
+    if (this.estado != EstadoReserva.PENDIENTE) {
+      throw new IllegalStateException("Solo se puede confirmar una reserva pendiente");
+    }
+    this.estado = EstadoReserva.CONFIRMADA;
+  }
+
   public void cancelar() {
     if (this.estado == EstadoReserva.CANCELADA) {
       throw new IllegalStateException("La reserva ya está cancelada");
     }
     this.estado = EstadoReserva.CANCELADA;
+    this.fechaCancelacion = LocalDateTime.now();
     this.turno.liberar();
   }
 
@@ -48,11 +57,15 @@ public class Reserva {
     return tipoConfirmacion;
   }
 
+  public LocalDateTime getFechaCancelacion() {
+    return fechaCancelacion;
+  }
+
   public Estudiante getEstudiante() {
     return estudiante;
   }
 
   public Turno getTurno() {
-    return turno;
+    return new Turno(turno);
   }
 }

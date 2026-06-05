@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Export congelado - Sistema de Salas Biblioteca (HU-01, HU-03, HU-04, HU-09)</title>
+
+  <style>
+    body {
+      font-family: Inter, system-ui, sans-serif;
+      background: #0b1120;
+      color: #e2e8f0;
+      margin: 0;
+      padding: 24px;
+    }
+
+    section {
+      border: 1px solid rgba(148,163,184,0.2);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 20px;
+      background: rgba(15,23,42,0.6);
+    }
+
+    h1, h2, h3 { margin-top: 0; }
+
+    .ok { color: #86efac; font-weight: 600; }
+    .error { color: #fca5a5; font-weight: 600; }
+    .warn { color: #fbbf24; font-weight: 600; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+
+    th, td {
+      border: 1px solid rgba(148,163,184,0.2);
+      padding: 8px;
+      text-align: left;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>Export congelado del prototipo - Sistema de Salas Biblioteca</h1>
+<p>
+  Vista integrada del sistema con HU-01, HU-03 (@disponibilidad-salas), HU-04 (@HU-04) y HU-09 (@cancelacion-reserva).
+</p>
+
+<hr>
+
+<section>
+  <h2>HU-01 - Reservar turno</h2>
+  <p><b>Historia:</b> Como estudiante quiero reservar un turno de forma digital para asegurar la disponibilidad de una sala en una fecha y horario determinados.</p>
+
+  <h3>Flujo principal</h3>
+  <p>Estado inicial: estudiante sin reserva</p>
+  <p>Acción: selecciona sala, fecha y horario</p>
+  <p>Validación: fecha válida y turno disponible</p>
+
+  <p><b>Resultado:</b> <span class="ok">Reserva confirmada correctamente</span></p>
+  <p><b>Código:</b> RES-20260427-1000</p>
+
+  <h4>Estado alternativo</h4>
+  <p class="error">✖ Se rechaza la reserva: el turno no está disponible</p>
+</section>
+
+<hr>
+
+<section>
+  <h2>HU-03 - Consultar disponibilidad de salas (@disponibilidad-salas)</h2>
+  <p><b>Historia:</b> Como estudiante quiero consultar la disponibilidad de salas para una fecha específica para organizar mi tiempo de estudio con anticipación.</p>
+
+  <h3>Flujo principal</h3>
+  <p>Estado inicial: estudiante sin consulta realizada</p>
+  <p>Acción: selecciona sala y fecha</p>
+
+  <h3>Resultado</h3>
+  <ul>
+    <li class="ok">Sala 2 - 09:00 a 10:00 disponible</li>
+    <li class="ok">Sala 2 - 11:00 a 12:00 disponible</li>
+  </ul>
+
+  <h4>Estado alternativo</h4>
+  <p class="error">No se presentan horarios disponibles para la sala seleccionada</p>
+  <p class="error">Se rechaza la consulta por fecha inválida</p>
+</section>
+
+<hr>
+
+<section>
+  <h2>HU-04 - Gestión centralizada de reservas (@HU-04)</h2>
+  <p><b>Historia:</b> Como personal de biblioteca quiero gestionar todas las reservas en un sistema centralizado para administrar de forma unificada la capacidad de las salas.</p>
+
+  <h3>Escenario 1 — Registrar nueva reserva</h3>
+  <p>Turno disponible: Sala 1 — 27/04/2026 de 12:00 a 13:00</p>
+  <p><b>Resultado:</b> <span class="ok">Reserva creada para María Gómez</span></p>
+  <table>
+    <tr><th>Atributo</th><th>Valor</th></tr>
+    <tr><td>estado</td><td>confirmada</td></tr>
+    <tr><td>tipoConfirmacion</td><td>manual</td></tr>
+  </table>
+
+  <h3>Escenario 2 — Cancelar reserva existente</h3>
+  <p>Reserva RES-20260427-1000 de Juan Pérez — estado: confirmada</p>
+  <p><b>Resultado:</b> <span class="ok">Reserva cancelada correctamente — estado final: cancelada</span></p>
+
+  <h3>Escenario 3 — Turno ya ocupado</h3>
+  <p>Turno: Sala 1 — 27/04/2026 de 12:00 a 13:00 (ya reservado)</p>
+  <p class="error">✖ Se rechaza la operación</p>
+  <p class="warn">⚠ Se informa un conflicto de disponibilidad</p>
+</section>
+
+<hr>
+
+<section>
+  <h2>HU-09 - Cancelación de reservas (@cancelacion-reserva)</h2>
+  <p><b>Historia:</b> Como estudiante quiero cancelar una reserva de sala para liberar el espacio cuando no pueda asistir.</p>
+
+  <h3>Flujo principal</h3>
+  <p>Estado inicial: estudiante con reserva confirmada</p>
+  <p>Acción: cancela reserva RES-20260427-1000</p>
+
+  <p><b>Resultado:</b> <span class="ok">Reserva cancelada correctamente</span></p>
+  <p><b>Código:</b> RES-20260427-1000 — <b>Estado final:</b> cancelada</p>
+
+  <h4>Impacto en disponibilidad</h4>
+  <p>Se libera el horario asociado: Sala 1 — 10:00 a 11:00 — 27/04/2026</p>
+
+  <h4>Estados alternativos</h4>
+  <p class="error">✖ Se rechaza la operación: la reserva no existe (RES-999)</p>
+  <p class="error">✖ Se rechaza la operación: la reserva ya estaba cancelada (RES-20260427-1200)</p>
+</section>
+
+<hr>
+
+<p><b>Fin del export congelado</b></p>
+
+</body>
+</html>

@@ -5,13 +5,16 @@ public class ReservaResponse {
   private final String estado;
   private final String tipoConfirmacion;
   private final String nombreEstudiante;
+  private final String fechaCancelacion;
 
   public ReservaResponse(
-      String codigo, String estado, String tipoConfirmacion, String nombreEstudiante) {
+      String codigo, String estado, String tipoConfirmacion, String nombreEstudiante,
+      String fechaCancelacion) {
     this.codigo = codigo;
     this.estado = estado;
     this.tipoConfirmacion = tipoConfirmacion;
     this.nombreEstudiante = nombreEstudiante;
+    this.fechaCancelacion = fechaCancelacion;
   }
 
   public String getCodigo() {
@@ -28,5 +31,9 @@ public class ReservaResponse {
 
   public String getNombreEstudiante() {
     return nombreEstudiante;
+  }
+
+  public String getFechaCancelacion() {
+    return fechaCancelacion;
   }
 }

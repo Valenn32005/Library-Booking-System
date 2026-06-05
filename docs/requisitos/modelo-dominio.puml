@@ -1,35 +1,30 @@
 @startuml
-
 class Estudiante {
   legajo
   nombre
 }
-
 class Biblioteca {
   nombre
 }
-
 class Sala {
   nombre
   capacidad
 }
-
 class Turno {
   fechaHoraInicio
   fechaHoraFin
-  estado
+  tipo
+  /estado
 }
-
 class Reserva {
   codigo
   estado
   fechaCreacion
+  fechaCancelacion
   tipoConfirmacion
 }
-
 Biblioteca "1" -- "1..N" Sala : contiene
 Sala "1" -- "1..N" Turno : ofrece
 Estudiante "1" -- "0..N" Reserva : titular de
 Turno "1" -- "0..1" Reserva : asociado a
-
 @enduml

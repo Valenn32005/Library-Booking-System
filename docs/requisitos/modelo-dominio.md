@@ -28,6 +28,7 @@ Listar y citar explícitamente, como mínimo:
 - `docs/requisitos/historias-usuario.md`
 - `src/test/resources/features/HU-01.feature`
 - `src/test/resources/features/HU-03.feature`
+- `src/test/resources/features/HU-04.feature`
 - `src/test/resources/features/HU-09.feature`
 - `docs/descubrimiento/historia-dominio.md` 
 - `docs/descubrimiento/entrevista.md` 
@@ -38,6 +39,7 @@ Listar y citar explícitamente, como mínimo:
 | --- | --- | --- |
 | `HU-01` | creación de reservas de turnos | `src/test/resources/features/HU-01.feature`, entrevista, P01, P02, P04 |
 | `HU-03` | consulta de disponibilidad de turnos | `src/test/resources/features/HU-03.feature`, entrevista, P05, P11 |
+| `HU-04` | gestión administrativa de reservas | `src/test/resources/features/HU-04.feature`, entrevista |
 | `HU-09` | cancelación de reservas | `src/test/resources/features/HU-09.feature`, entrevista |
 
 ## Entidades conceptuales
@@ -45,8 +47,8 @@ Listar y citar explícitamente, como mínimo:
 | Entidad conceptual | Evidencia visible | Justificación breve |
 | --- | --- | --- |
 | `Estudiante` | `HU-01`, `HU-03`| entidad persistente que representa al titular de reservas en el sistema |
-| `Reserva` | `HU-01`, `HU-09`| representa la asignación de un turno a un estudiante |
-| `Turno` | `HU-01`, `HU-03` | unidad de disponibilidad en la biblioteca |
+| `Reserva` | `HU-01`, `HU-09`, `HU-04` | representa la asignación de un turno a un estudiante |
+| `Turno`   | `HU-01`, `HU-03`, `HU-04` | unidad de disponibilidad en la biblioteca |
 | `Sala` | `HU-01`, `HU-03` | recurso físico donde ocurren los turnos |
 | `Biblioteca` | `HU-03` | contexto organizador del sistema |
 
@@ -66,8 +68,8 @@ Listar y citar explícitamente, como mínimo:
 | `Estudiante` | `legajo`,`nombre`| HU-01 |
 | `Biblioteca` | `nombre`| HU-03 |
 | `Sala` | `nombre`, `capacidad` | HU-03 |
-| `Turno` | `fechaHoraInicio`, `fechaHoraFin`, `estado`  | HU-01, HU-03 |
-| `Reserva` | `codigo`, `estado`, `fechaCreacion`, `tipoConfirmacion (automatica o manual)` | HU-01 , HU-09 |
+| `Turno` | `fechaHoraInicio`, `fechaHoraFin`, `tipo`, `/estado` | HU-01, HU-03, HU-04 |
+| `Reserva` | `codigo`, `estado`, `fechaCreacion`, `fechaCancelacion`, `tipoConfirmacion (automatica o manual)` | HU-01, HU-09, HU-04 |
 
 ## Diagrama
 
@@ -78,10 +80,10 @@ Listar y citar explícitamente, como mínimo:
 | Elemento del modelo | Historias / features | Evidencia adicional |
 | --- | --- | --- |
 | `Estudiante` | `HU-01`, `HU-03` | titular de reservas y consultas |
-| `Reserva` | `HU-01` | creación, cancelación y confirmación de turnos |
-| `Turno` | `HU-01`, `HU-03` | disponibilidad y asignación |
+| `Reserva` | `HU-01`, `HU-09`, `HU-04` | creación, cancelación y confirmación de turnos |
+| `Turno`   | `HU-01`, `HU-03`, `HU-09`, `HU-04` | disponibilidad, asignación y liberación por cancelación |
 | `Sala` | `HU-03` | consulta de disponibilidad |
-| `Biblioteca` | `HU-03`| contexto organizador del sistema |
+| `Biblioteca` | `HU-03` | contexto organizador del sistema |
 
 ## Fuera de alcance y exclusiones
 
@@ -95,9 +97,7 @@ Listar y citar explícitamente, como mínimo:
 
 ## Dudas abiertas
 
-- ¿la cancelación debería modelarse como evento histórico o solo estado de Reserva?
-- ¿una Reserva puede cambiar de Turno o es fija una vez creada?
-- ¿Turno debería tener capacidad o solo existencia binaria (ocupado/libre)?
+- 
 
 ## Decisión de modelado: Estudiante como entidad
 
@@ -111,6 +111,20 @@ En particular:
 Siguiendo el criterio:
 “¿el sistema necesita recordar información sobre este actor?”
 la respuesta es afirmativa, por lo que corresponde modelarlo como entidad del dominio.
+
+## Decisión de modelado: /estado en Turno como atributo derivado
+
+El atributo `/estado` de `Turno` es derivado porque su valor es deducible de la relación con `Reserva`: si no existe una instancia de `Reserva` vinculada, o si la reserva vinculada tiene `estado = CANCELADA`, el turno está disponible. Se modela con el prefijo `/` siguiendo la notación de Larman para atributos derivados.
+
+## Decisión de modelado: tipo en Turno
+
+El atributo `tipo` en `Turno` representa la naturaleza del turno ofrecido
+por la sala (confirmación automática o manual), recuperado del modelo del
+ejercicio 2. En la implementación este concepto se materializa como
+`tipoConfirmacion` en `Reserva`, ya que es al momento de crear la reserva
+cuando se determina el tipo de confirmación aplicable al turno.
+El modelo conceptual lo ubica en `Turno` porque es una característica
+de la disponibilidad ofrecida, no de la reserva en sí.
 
 ## Subset permitido de PlantUML
 

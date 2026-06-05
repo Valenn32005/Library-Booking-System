@@ -70,6 +70,15 @@ public class ReservaService {
     return reserva;
   }
 
+  public Reserva confirmarReserva(String codigo) {
+    Reserva reserva =
+        reservaRepository
+            .buscarPorCodigo(codigo)
+            .orElseThrow(() -> new IllegalArgumentException("Reserva no encontrada: " + codigo));
+    reserva.confirmar();
+    return reserva;
+  }
+
   public void guardarReserva(Reserva reserva) {
     reservaRepository.guardar(reserva);
   }

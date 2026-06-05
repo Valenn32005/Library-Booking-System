@@ -2,13 +2,21 @@ package ar.edu.fiuba.is1.tpi.bdd;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import ar.edu.fiuba.is1.tpi.domain.*;
+import ar.edu.fiuba.is1.tpi.domain.EstadoReserva;
+import ar.edu.fiuba.is1.tpi.domain.EstadoTurno;
+import ar.edu.fiuba.is1.tpi.domain.Estudiante;
+import ar.edu.fiuba.is1.tpi.domain.Reserva;
+import ar.edu.fiuba.is1.tpi.domain.Sala;
+import ar.edu.fiuba.is1.tpi.domain.TipoConfirmacion;
+import ar.edu.fiuba.is1.tpi.domain.Turno;
 import ar.edu.fiuba.is1.tpi.repository.ReservaRepository;
 import ar.edu.fiuba.is1.tpi.repository.SalaRepository;
 import ar.edu.fiuba.is1.tpi.repository.TurnoRepository;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.Before;
-import io.cucumber.java.es.*;
+import io.cucumber.java.es.Cuando;
+import io.cucumber.java.es.Dado;
+import io.cucumber.java.es.Entonces;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
@@ -16,7 +24,11 @@ import java.time.format.DateTimeFormatter;
 import java.util.Map;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.web.client.TestRestTemplate;
-import org.springframework.http.*;
+import org.springframework.http.HttpEntity;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpMethod;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 
 public class ReservaSteps {
 
@@ -38,6 +50,11 @@ public class ReservaSteps {
 
   @Before("@cancelacion-reserva")
   public void limpiarCancelacion() {
+    limpiarTodo();
+  }
+
+  @Before("@HU-04")
+  public void limpiarHU04() {
     limpiarTodo();
   }
 
@@ -71,7 +88,10 @@ public class ReservaSteps {
   }
 
   @Dado("que el turno tiene confirmación automática")
-  public void turnoConfirmacionAutomatica() {}
+  public void turnoConfirmacionAutomatica() {
+    assertThat(ultimoTurnoPreparado).isNotNull();
+    assertThat(ultimoTurnoPreparado.getTipoConfirmacion()).isEqualTo(TipoConfirmacion.AUTOMATICA);
+  }
 
   @Dado("que el turno requiere validación manual por el personal")
   public void turnoRequiereValidacionManual() {
@@ -108,7 +128,23 @@ public class ReservaSteps {
   }
 
   @Dado("que el estudiante {string} tiene una reserva confirmada con id {string}")
-  public void estudianteTieneReservaConfirmada(String nombreEstudiante, String codigoReserva) {}
+  public void estudianteTieneReservaConfirmada(String nombreEstudiante, String codigoReserva) {
+    LocalDate fecha = LocalDate.parse("27/04/2026", FECHA_FMT);
+    Turno turno =
+        new Turno(
+            "Sala 1",
+            LocalDateTime.of(fecha, LocalTime.of(14, 0)),
+            LocalDateTime.of(fecha, LocalTime.of(15, 0)));
+    turnoRepository.guardar(turno);
+    turno.ocupar();
+    // AUTOMATICA → nace CONFIRMADA, alineado con "reserva confirmada" del feature
+    reservaRepository.guardar(
+        new Reserva(
+            codigoReserva,
+            new Estudiante("00000", nombreEstudiante),
+            turno,
+            TipoConfirmacion.AUTOMATICA));
+  }
 
   @Dado(
       "que la reserva {string} corresponde a la sala {string} el día {string} de {int}:{int} a"
@@ -137,7 +173,7 @@ public class ReservaSteps {
   }
 
   @Dado(
-      "^que la reserva \"([^\"]+)\" corresponde al horario (\\d{1,2}:\\d{2}) a (\\d{1,2}:\\d{2})$")
+      "^que la reserva \\\"([^\\\"]+)\\\" corresponde al horario (\\d{1,2}:\\d{2}) a (\\d{1,2}:\\d{2})$")
   public void reservaCorrespondeAlHorario(String codigoReserva, String horaIni, String horaFin) {
     LocalTime ini = LocalTime.parse(horaIni, HORA_FMT);
     LocalTime fin2 = LocalTime.parse(horaFin, HORA_FMT);
@@ -150,7 +186,8 @@ public class ReservaSteps {
             () -> {
               LocalDate fecha = LocalDate.parse("27/04/2026", FECHA_FMT);
               Turno turno =
-                  new Turno("Sala 1", LocalDateTime.of(fecha, ini), LocalDateTime.of(fecha, fin2));
+                  new Turno(
+                      "Sala 1", LocalDateTime.of(fecha, ini), LocalDateTime.of(fecha, fin2));
               turnoRepository.guardar(turno);
               turno.ocupar();
               reservaRepository.guardar(
@@ -168,7 +205,14 @@ public class ReservaSteps {
         .buscarPorCodigo(codigoReserva)
         .ifPresentOrElse(
             r -> {
-              if ("CANCELADA".equalsIgnoreCase(estadoStr)) r.cancelar();
+              if ("CANCELADA".equalsIgnoreCase(estadoStr)) {
+                r.cancelar();
+              } else if ("CONFIRMADA".equalsIgnoreCase(estadoStr)) {
+                // Si nació PENDIENTE (MANUAL), la confirmamos para alinear con el feature
+                if (r.getEstado() == EstadoReserva.PENDIENTE) {
+                  r.confirmar();
+                }
+              }
             },
             () -> {
               LocalDate fecha = LocalDate.parse("27/04/2026", FECHA_FMT);
@@ -178,6 +222,7 @@ public class ReservaSteps {
                       LocalDateTime.of(fecha, LocalTime.of(14, 0)),
                       LocalDateTime.of(fecha, LocalTime.of(15, 0)));
               turnoRepository.guardar(turno);
+              // AUTOMATICA → nace CONFIRMADA por defecto
               Reserva reserva =
                   new Reserva(
                       codigoReserva,
@@ -185,7 +230,9 @@ public class ReservaSteps {
                       turno,
                       TipoConfirmacion.AUTOMATICA);
               reservaRepository.guardar(reserva);
-              if ("CANCELADA".equalsIgnoreCase(estadoStr)) reserva.cancelar();
+              if ("CANCELADA".equalsIgnoreCase(estadoStr)) {
+                reserva.cancelar();
+              }
             });
   }
 
@@ -218,6 +265,118 @@ public class ReservaSteps {
   @Dado("que la reserva {string} fue cancelada previamente")
   public void reservaFueCanceladaPreviamente(String codigoReserva) {
     reservaRepository.buscarPorCodigo(codigoReserva).ifPresent(Reserva::cancelar);
+  }
+
+  // ── HU-04 ──────────────────────────────────────────────────────────────────
+
+  @Dado("que existe un turno el día {string} de {int}:{int} a {int}:{int} en la sala {string}")
+  public void existeTurnoEnSala(
+      String fechaStr, int hIni, int mIni, int hFin, int mFin, String salaNombre) {
+    if (!salaRepository.buscarPorNombre(salaNombre).isPresent()) {
+      salaRepository.guardar(new Sala(salaNombre, 10));
+    }
+    ultimoTurnoPreparado =
+        crearYGuardarTurno(
+            salaNombre,
+            fechaStr,
+            hIni,
+            mIni,
+            hFin,
+            mFin,
+            EstadoTurno.DISPONIBLE,
+            TipoConfirmacion.MANUAL);
+  }
+
+  @Dado("que no existe una reserva asociada a ese turno")
+  public void noExisteReservaAsociadaAEseTurno() {
+    assertThat(ultimoTurnoPreparado).isNotNull();
+    assertThat(ultimoTurnoPreparado.estaDisponible()).isTrue();
+  }
+
+  @Dado("que ya existe una reserva asociada a ese turno")
+  public void yaExisteReservaAsociadaAEseTurno() {
+    assertThat(ultimoTurnoPreparado).isNotNull();
+    ultimoTurnoPreparado.ocupar();
+    reservaRepository.guardar(
+        new Reserva(
+            "RES-EXISTENTE",
+            new Estudiante("99999", "Estudiante Existente"),
+            ultimoTurnoPreparado,
+            TipoConfirmacion.MANUAL));
+  }
+
+  @Dado("que existe una reserva {string} para el estudiante {string}")
+  public void existeReservaParaEstudiante(String codigoReserva, String nombreEstudiante) {
+    LocalDate fecha = LocalDate.parse("27/04/2026", FECHA_FMT);
+    Turno turno =
+        new Turno(
+            "Sala 1",
+            LocalDateTime.of(fecha, LocalTime.of(10, 0)),
+            LocalDateTime.of(fecha, LocalTime.of(11, 0)));
+    turnoRepository.guardar(turno);
+    turno.ocupar();
+    // AUTOMATICA → nace CONFIRMADA, alineado con "está en estado confirmada" del feature HU-04
+    reservaRepository.guardar(
+        new Reserva(
+            codigoReserva,
+            new Estudiante("00000", nombreEstudiante),
+            turno,
+            TipoConfirmacion.AUTOMATICA));
+  }
+
+  @Cuando("el personal {string} registra una reserva para el estudiante {string}")
+  public void personalRegistraReserva(String personal, String nombreEstudiante) {
+    assertThat(ultimoTurnoPreparado).isNotNull();
+    Turno t = ultimoTurnoPreparado;
+    String body =
+        String.format(
+            "{\"nombreEstudiante\":\"%s\",\"legajo\":\"%s\","
+                + "\"salaNombre\":\"%s\",\"fecha\":\"%s\","
+                + "\"horaInicio\":\"%s\",\"horaFin\":\"%s\"}",
+            nombreEstudiante,
+            "11111",
+            t.getSalaId(),
+            t.getFechaHoraInicio().format(FECHA_FMT),
+            t.getFechaHoraInicio().format(HORA_FMT),
+            t.getFechaHoraFin().format(HORA_FMT));
+    HttpHeaders headers = new HttpHeaders();
+    headers.setContentType(MediaType.APPLICATION_JSON);
+    respuesta = restTemplate.postForEntity("/reservas", new HttpEntity<>(body, headers), String.class);
+  }
+
+  @Cuando("el personal {string} registra la cancelación de la reserva")
+  public void personalRegistraCancelacion(String personal) {
+    reservaRepository.buscarPorCodigo("RES-20260427-1000").ifPresent(r -> {
+      respuesta = restTemplate.exchange(
+          "/reservas/RES-20260427-1000", HttpMethod.DELETE, null, String.class);
+    });
+  }
+
+  @Cuando("el personal {string} intenta registrar una reserva para el estudiante {string}")
+  public void personalIntentaRegistrarReserva(String personal, String nombreEstudiante) {
+    personalRegistraReserva(personal, nombreEstudiante);
+  }
+
+  @Entonces("se crea la reserva para {string}")
+  public void reservaCreadaPara(String nombre) {
+    assertThat(respuesta.getStatusCode().value()).isEqualTo(201);
+    assertThat(respuesta.getBody()).containsIgnoringCase(nombre);
+  }
+
+  @Entonces("la reserva {string} cambia a estado {string}")
+  public void reservaCambiaAEstado(String codigo, String estadoEsperado) {
+    assertThat(respuesta.getStatusCode().value()).isEqualTo(200);
+    assertThat(respuesta.getBody()).containsIgnoringCase(estadoEsperado);
+  }
+
+  @Entonces("se rechaza la operación")
+  public void rechazarOperacion() {
+    assertThat(respuesta.getStatusCode().value()).isIn(400, 409);
+  }
+
+  @Entonces("se informa un conflicto de disponibilidad")
+  public void informarConflictoDisponibilidad() {
+    assertThat(respuesta.getStatusCode().value()).isEqualTo(409);
   }
 
   @Cuando("el estudiante {string} con legajo {string} solicita reservar ese turno")
@@ -288,6 +447,111 @@ public class ReservaSteps {
     assertThat(respuesta.getStatusCode().value()).isEqualTo(409);
   }
 
+  // ── Ejercicio 04 - Flujo end-to-end ───────────────────────────────────────
+
+  @Before("@verificacion-funcional")
+  public void limpiarFlujo04() {
+    limpiarTodo();
+  }
+
+  @Dado("que la sala {string} tiene los siguientes turnos disponibles el día {string}:")
+  public void salaConTurnosDisponibles(String salaNombre, String fechaStr, DataTable tabla) {
+    if (!salaRepository.buscarPorNombre(salaNombre).isPresent()) {
+      salaRepository.guardar(new Sala(salaNombre, 20));
+    }
+    LocalDate fecha = LocalDate.parse(fechaStr, FECHA_FMT);
+    for (Map<String, String> fila : tabla.asMaps()) {
+      LocalDateTime inicio =
+          LocalDateTime.of(fecha, LocalTime.parse(fila.get("horaInicio"), HORA_FMT));
+      LocalDateTime fin =
+          LocalDateTime.of(fecha, LocalTime.parse(fila.get("horaFin"), HORA_FMT));
+      Turno turno = new Turno(salaNombre, inicio, fin);
+      if ("ocupado".equalsIgnoreCase(fila.get("estado"))) {
+        turno.setEstado(EstadoTurno.OCUPADO);
+      }
+      turnoRepository.guardar(turno);
+    }
+  }
+
+  @Cuando("consulto la disponibilidad de la sala {string} para el día {string}")
+  public void consultarDisponibilidadFlujo(String salaNombre, String fechaStr) {
+    respuesta =
+        restTemplate.getForEntity(
+            "/salas/" + salaNombre + "/disponibilidad?fecha=" + fechaStr, String.class);
+  }
+
+  @Entonces("se presentan {int} turnos disponibles")
+  public void sePresentanNTurnosDisponibles(int cantidad) {
+    assertThat(respuesta.getStatusCode().value()).isEqualTo(200);
+    long count = respuesta.getBody().chars().filter(c -> c == '{').count();
+    assertThat(count).isEqualTo(cantidad);
+  }
+
+  @Cuando("creo una reserva para el estudiante {string} con legajo {string} en la sala {string} el día {string} de {string} a {string}")
+  public void crearReservaFlujo(
+      String nombre, String legajo, String sala, String fecha, String horaInicio, String horaFin) {
+    String body =
+        String.format(
+            "{\"nombreEstudiante\":\"%s\",\"legajo\":\"%s\"," +
+            "\"salaNombre\":\"%s\",\"fecha\":\"%s\"," +
+            "\"horaInicio\":\"%s\",\"horaFin\":\"%s\"}",
+            nombre, legajo, sala, fecha, horaInicio, horaFin);
+    HttpHeaders headers = new HttpHeaders();
+    headers.setContentType(MediaType.APPLICATION_JSON);
+    respuesta = restTemplate.postForEntity("/reservas", new HttpEntity<>(body, headers), String.class);
+  }
+
+  @Entonces("la reserva se crea con código {string} y estado {string}")
+  public void reservaCreadaConCodigoYEstado(String codigo, String estado) {
+    assertThat(respuesta.getStatusCode().value()).isEqualTo(201);
+    assertThat(respuesta.getBody()).contains(codigo);
+    assertThat(respuesta.getBody()).containsIgnoringCase(estado);
+  }
+
+  @Cuando("cancelo la reserva {string}")
+  public void cancelarReservaFlujo(String codigoReserva) {
+    respuesta =
+        restTemplate.exchange("/reservas/" + codigoReserva, HttpMethod.DELETE, null, String.class);
+  }
+
+  @Entonces("la reserva queda en estado {string}")
+  public void reservaQuedaEnEstadoFlujo(String estadoEsperado) {
+    assertThat(respuesta.getStatusCode().value()).isEqualTo(200);
+    assertThat(respuesta.getBody()).containsIgnoringCase(estadoEsperado);
+  }
+
+  @Entonces("los turnos disponibles incluyen {string} y {string}")
+  public void turnosDisponiblesIncluyen(String hora1, String hora2) {
+    assertThat(respuesta.getStatusCode().value()).isEqualTo(200);
+    assertThat(respuesta.getBody()).contains(hora1);
+    assertThat(respuesta.getBody()).contains(hora2);
+  }
+
+  @Cuando("creo una reserva manual para el estudiante {string} con legajo {string} en la sala {string} el día {string} de {string} a {string}")
+  public void crearReservaManualFlujo(
+      String nombre, String legajo, String sala, String fecha, String horaInicio, String horaFin) {
+    LocalDate fechaLocal = LocalDate.parse(fecha, FECHA_FMT);
+    LocalDateTime inicio = LocalDateTime.of(fechaLocal, LocalTime.parse(horaInicio, HORA_FMT));
+    turnoRepository.buscarPorSalaYFecha(sala, fechaLocal).stream()
+        .filter(t -> t.getFechaHoraInicio().equals(inicio))
+        .findFirst()
+        .ifPresent(t -> t.setTipoConfirmacion(TipoConfirmacion.MANUAL));
+    String body =
+        String.format(
+            "{\"nombreEstudiante\":\"%s\",\"legajo\":\"%s\","
+                + "\"salaNombre\":\"%s\",\"fecha\":\"%s\","
+                + "\"horaInicio\":\"%s\",\"horaFin\":\"%s\"}",
+            nombre, legajo, sala, fecha, horaInicio, horaFin);
+    HttpHeaders headers = new HttpHeaders();
+    headers.setContentType(MediaType.APPLICATION_JSON);
+    respuesta = restTemplate.postForEntity("/reservas", new HttpEntity<>(body, headers), String.class);
+  }
+
+  @Cuando("confirmo la reserva {string}")
+  public void confirmarReservaFlujo(String codigoReserva) {
+    respuesta = restTemplate.postForEntity("/reservas/" + codigoReserva + "/confirmar", null, String.class);
+  }
+
   private Turno crearYGuardarTurno(
       String salaNombre,
       String fechaStr,
@@ -308,7 +572,9 @@ public class ReservaSteps {
   }
 
   private void enviarReserva(String nombre, String legajo) {
-    if (ultimoTurnoPreparado == null) return;
+    if (ultimoTurnoPreparado == null) {
+      return;
+    }
     Turno t = ultimoTurnoPreparado;
     String body =
         String.format(
