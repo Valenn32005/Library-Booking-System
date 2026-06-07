@@ -15,10 +15,10 @@
 - Export congelado que integra los flujos principales de HU-01, HU-03, HU-04 y HU-09 en una versión estática de referencia para evaluación y trazabilidad.
 
 ## Capturas congeladas
-![Prototipo HU-01](exports/prototipo-HU-01.png)
-![Prototipo HU-03](exports/prototipo-HU-03.png)
-![Prototipo HU-04](exports/prototipo-HU-04.png)
-![Prototipo HU-09](exports/prototipo-HU-09.png)
+![Prototipo HU-01](docs/ux/exports/prototipo-HU-01.png)
+![Prototipo HU-03](docs/ux/exports/prototipo-HU-03.png)
+![Prototipo HU-04](docs/ux/exports/prototipo-HU-04.png)
+![Prototipo HU-09](docs/ux/exports/prototipo-HU-09.png)
 
 ## Consistencia verificada
 
