@@ -39,8 +39,7 @@ public class ReservaController {
               request.getFecha(),
               request.getHoraInicio(),
               request.getHoraFin());
-      return ResponseEntity.status(HttpStatus.CREATED)
-          .body(toResponse(reserva));
+      return ResponseEntity.status(HttpStatus.CREATED).body(toResponse(reserva));
     } catch (IllegalStateException e) {
       return ResponseEntity.status(HttpStatus.CONFLICT).body(e.getMessage());
     } catch (IllegalArgumentException e) {

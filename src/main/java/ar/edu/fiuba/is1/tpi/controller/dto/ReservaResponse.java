@@ -8,7 +8,10 @@ public class ReservaResponse {
   private final String fechaCancelacion;
 
   public ReservaResponse(
-      String codigo, String estado, String tipoConfirmacion, String nombreEstudiante,
+      String codigo,
+      String estado,
+      String tipoConfirmacion,
+      String nombreEstudiante,
       String fechaCancelacion) {
     this.codigo = codigo;
     this.estado = estado;

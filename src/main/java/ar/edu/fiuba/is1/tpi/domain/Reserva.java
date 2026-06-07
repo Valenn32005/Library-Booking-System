@@ -16,7 +16,7 @@ public class Reserva {
       String codigo, Estudiante estudiante, Turno turno, TipoConfirmacion tipoConfirmacion) {
     this.codigo = codigo;
     this.estudiante = estudiante;
-    this.turno = turno;
+    this.turno = new Turno(turno);
     this.tipoConfirmacion = tipoConfirmacion;
     this.fechaCreacion = LocalDateTime.now();
     this.estado =
@@ -38,7 +38,6 @@ public class Reserva {
     }
     this.estado = EstadoReserva.CANCELADA;
     this.fechaCancelacion = LocalDateTime.now();
-    this.turno.liberar();
   }
 
   public String getCodigo() {
