@@ -79,6 +79,7 @@ Cada requisito funcional debe describir comportamiento observable del sistema, n
 | RF-04 | Entrevista P10 | sistema | Evitar reservas en horarios no disponibles |
 | RF-05 | Entrevista P12 | personal | Validación manual de reservas |
 | RF-06 | Entrevista P24 | usuario | Cancelación de turnos |
+| RF-07 | Entrevista P24 | sistema institucional | Autenticación delegada a sistema externo |
 
 ## Dudas abiertas
 
@@ -89,6 +90,8 @@ Cada requisito funcional debe describir comportamiento observable del sistema, n
 
 ## Capacidades priorizadas de la iteración
 
+- Creación de reservas de turnos (HU-01)
 - Consulta de disponibilidad de salas para un día determinado (@disponibilidad-salas)
+- Gestión centralizada de reservas por personal de biblioteca (HU-04)
 - Cancelación de una reserva existente (@cancelacion-reserva)
 

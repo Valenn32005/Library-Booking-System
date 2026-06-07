@@ -1,5 +1,5 @@
 # language: es
-@HU-01
+@HU-01 @creacion-reserva
 Característica: Reserva digital de turnos de biblioteca
   Como estudiante
   Quiero reservar un turno de forma digital

@@ -67,6 +67,16 @@ public class ReservaService {
             .buscarPorCodigo(codigo)
             .orElseThrow(() -> new IllegalArgumentException("Reserva no encontrada: " + codigo));
     reserva.cancelar();
+    liberarTurno(reserva);
+    return reserva;
+  }
+
+  public Reserva confirmarReserva(String codigo) {
+    Reserva reserva =
+        reservaRepository
+            .buscarPorCodigo(codigo)
+            .orElseThrow(() -> new IllegalArgumentException("Reserva no encontrada: " + codigo));
+    reserva.confirmar();
     return reserva;
   }
 
@@ -77,5 +87,15 @@ public class ReservaService {
   public void limpiar() {
     reservaRepository.limpiar();
     turnoRepository.limpiar();
+  }
+
+  private void liberarTurno(Reserva reserva) {
+    Turno snapshot = reserva.getTurno();
+    turnoRepository
+        .buscarPorSalaYFecha(snapshot.getSalaId(), snapshot.getFechaHoraInicio().toLocalDate())
+        .stream()
+        .filter(t -> t.getFechaHoraInicio().equals(snapshot.getFechaHoraInicio()))
+        .findFirst()
+        .ifPresent(Turno::liberar);
   }
 }

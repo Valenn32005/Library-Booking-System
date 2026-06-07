@@ -8,6 +8,7 @@ public class Reserva {
   private EstadoReserva estado;
   private final LocalDateTime fechaCreacion;
   private final TipoConfirmacion tipoConfirmacion;
+  private LocalDateTime fechaCancelacion;
   private final Estudiante estudiante;
   private final Turno turno;
 
@@ -15,7 +16,7 @@ public class Reserva {
       String codigo, Estudiante estudiante, Turno turno, TipoConfirmacion tipoConfirmacion) {
     this.codigo = codigo;
     this.estudiante = estudiante;
-    this.turno = turno;
+    this.turno = new Turno(turno);
     this.tipoConfirmacion = tipoConfirmacion;
     this.fechaCreacion = LocalDateTime.now();
     this.estado =
@@ -24,12 +25,19 @@ public class Reserva {
             : EstadoReserva.PENDIENTE;
   }
 
+  public void confirmar() {
+    if (this.estado != EstadoReserva.PENDIENTE) {
+      throw new IllegalStateException("Solo se puede confirmar una reserva pendiente");
+    }
+    this.estado = EstadoReserva.CONFIRMADA;
+  }
+
   public void cancelar() {
     if (this.estado == EstadoReserva.CANCELADA) {
       throw new IllegalStateException("La reserva ya está cancelada");
     }
     this.estado = EstadoReserva.CANCELADA;
-    this.turno.liberar();
+    this.fechaCancelacion = LocalDateTime.now();
   }
 
   public String getCodigo() {
@@ -48,11 +56,15 @@ public class Reserva {
     return tipoConfirmacion;
   }
 
+  public LocalDateTime getFechaCancelacion() {
+    return fechaCancelacion;
+  }
+
   public Estudiante getEstudiante() {
     return estudiante;
   }
 
   public Turno getTurno() {
-    return turno;
+    return new Turno(turno);
   }
 }

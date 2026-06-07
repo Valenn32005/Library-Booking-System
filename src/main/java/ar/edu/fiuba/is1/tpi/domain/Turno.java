@@ -18,6 +18,14 @@ public class Turno {
     this.tipoConfirmacion = TipoConfirmacion.AUTOMATICA;
   }
 
+  public Turno(Turno otro) {
+    this.salaId = otro.salaId;
+    this.fechaHoraInicio = otro.fechaHoraInicio;
+    this.fechaHoraFin = otro.fechaHoraFin;
+    this.estado = otro.estado;
+    this.tipoConfirmacion = otro.tipoConfirmacion;
+  }
+
   public boolean estaDisponible() {
     return estado == EstadoTurno.DISPONIBLE;
   }

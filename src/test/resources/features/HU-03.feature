@@ -1,5 +1,5 @@
 # language: es
-@disponibilidad-salas
+@HU-03 @disponibilidad-salas
 Característica: Visualización de disponibilidad de salas
   Como estudiante
   Quiero ver la disponibilidad de salas

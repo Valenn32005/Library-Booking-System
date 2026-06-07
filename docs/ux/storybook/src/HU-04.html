@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>HU-04 - Gestión centralizada de reservas</title>
+
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #0b1120;
+        --surface: rgba(15, 23, 42, 0.88);
+        --surface-border: rgba(148, 163, 184, 0.16);
+        --text: #e2e8f0;
+        --muted: #94a3b8;
+        --accent: #22c55e;
+        --chip: rgba(34, 197, 94, 0.14);
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        font-family: Inter, system-ui, sans-serif;
+        color: var(--text);
+        background: var(--bg);
+      }
+
+      .story {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 32px;
+      }
+
+      .hero {
+        padding: 28px;
+        border-radius: 24px;
+        background: var(--surface);
+        border: 1px solid var(--surface-border);
+        margin-bottom: 24px;
+      }
+
+      .chip {
+        display: inline-block;
+        padding: 6px 12px;
+        border-radius: 999px;
+        background: var(--chip);
+        color: #86efac;
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      h1 { margin: 12px 0; }
+
+      .muted { color: var(--muted); }
+
+      .meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 12px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      .meta span {
+        padding: 6px 10px;
+        border-radius: 999px;
+        background: rgba(148, 163, 184, 0.08);
+      }
+
+      .grid {
+        display: grid;
+        gap: 20px;
+        grid-template-columns: repeat(12, 1fr);
+      }
+
+      .card {
+        grid-column: span 12;
+        padding: 20px;
+        border-radius: 20px;
+        background: var(--surface);
+        border: 1px solid var(--surface-border);
+      }
+
+      @media (min-width: 900px) {
+        .half { grid-column: span 6; }
+      }
+
+      input, select, button {
+        width: 100%;
+        padding: 10px;
+        margin-top: 6px;
+        margin-bottom: 12px;
+        border-radius: 8px;
+        border: 1px solid var(--surface-border);
+        background: rgba(2,6,23,0.6);
+        color: var(--text);
+      }
+
+      button {
+        background: var(--accent);
+        color: black;
+        font-weight: bold;
+        cursor: pointer;
+      }
+
+      .ok { color: #22c55e; font-weight: 600; }
+      .error { color: #ef4444; font-weight: 600; }
+      .warn { color: #fbbf24; font-weight: 600; }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+      }
+
+      th, td {
+        border: 1px solid rgba(148,163,184,0.2);
+        padding: 8px;
+        text-align: left;
+        font-size: 14px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <article class="story">
+
+      <header class="hero">
+        <div class="chip">HU-04</div>
+        <h1>Gestión centralizada de reservas</h1>
+
+        <p class="muted">
+          Como personal de biblioteca quiero gestionar todas las reservas en un sistema centralizado
+          para administrar de forma unificada la capacidad de las salas.
+        </p>
+
+        <div class="meta">
+          <span>Gestión administrativa</span>
+          <span>Confirmación manual</span>
+          <span>Cancelación por personal</span>
+          <span>Control de disponibilidad</span>
+        </div>
+      </header>
+
+      <section class="grid">
+
+        <section class="card half">
+          <h2>Escenario 1 — Registrar nueva reserva</h2>
+
+          <p><b>Turno disponible:</b> Sala 1 — 27/04/2026 de 12:00 a 13:00</p>
+
+          <label>Estudiante</label>
+          <input type="text" value="María Gómez" readonly />
+
+          <label>Sala</label>
+          <input type="text" value="Sala 1" readonly />
+
+          <label>Horario</label>
+          <input type="text" value="12:00 - 13:00" readonly />
+
+          <button>Registrar reserva</button>
+
+          <p class="ok">✔ Reserva creada correctamente</p>
+
+          <table>
+            <tr><th>Atributo</th><th>Valor</th></tr>
+            <tr><td>estado</td><td>confirmada</td></tr>
+            <tr><td>tipoConfirmacion</td><td>manual</td></tr>
+          </table>
+        </section>
+
+        <section class="card half">
+          <h2>Escenario 2 — Cancelar reserva existente</h2>
+
+          <p><b>Reserva:</b> RES-20260427-1000</p>
+          <p><b>Estudiante:</b> Juan Pérez</p>
+          <p><b>Estado actual:</b> confirmada</p>
+
+          <button style="background:#ef4444;">Registrar cancelación</button>
+
+          <p class="ok">✔ Reserva RES-20260427-1000 cancelada correctamente</p>
+          <p><b>Estado final:</b> cancelada</p>
+        </section>
+
+        <section class="card">
+          <h2>Escenario 3 — Intento de registrar en turno ocupado</h2>
+
+          <p><b>Turno:</b> Sala 1 — 27/04/2026 de 12:00 a 13:00 (ya reservado)</p>
+          <p><b>Acción:</b> el personal intenta registrar una reserva para María Gómez</p>
+
+          <p class="error">✖ Se rechaza la operación</p>
+          <p class="warn">⚠ Conflicto de disponibilidad: el turno ya tiene una reserva asociada</p>
+        </section>
+
+        <section class="card">
+          <h2>Consistencia y trazabilidad</h2>
+          <ul>
+            <li>Historia de Usuario: HU-04</li>
+            <li>Feature BDD: src/test/resources/features/HU-04.feature</li>
+            <li>Dominio: Gestión centralizada de reservas de biblioteca</li>
+            <li>Entidades: Reserva, Turno, Estudiante, Sala</li>
+          </ul>
+        </section>
+
+      </section>
+    </article>
+  </body>
+</html>

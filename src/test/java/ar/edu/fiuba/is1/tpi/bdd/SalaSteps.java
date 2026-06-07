@@ -26,9 +26,9 @@ public class SalaSteps {
   private static final DateTimeFormatter FECHA_FMT = DateTimeFormatter.ofPattern("dd/MM/yyyy");
   private static final DateTimeFormatter HORA_FMT = DateTimeFormatter.ofPattern("HH:mm");
 
-  @Autowired private SalaRepository salaRepository;
-  @Autowired private TurnoRepository turnoRepository;
-  @Autowired private TestRestTemplate restTemplate;
+  @Autowired private SalaRepository salaRepository = null;
+  @Autowired private TurnoRepository turnoRepository = null;
+  @Autowired private TestRestTemplate restTemplate = null;
 
   private ResponseEntity<String> respuesta;
 

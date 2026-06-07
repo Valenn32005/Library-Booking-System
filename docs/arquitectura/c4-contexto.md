@@ -6,7 +6,7 @@ Explicar el contexto del sistema de gestión de turnos a salas de la biblioteca 
 
 ## Sistema analizado
 
-El sistema bajo estudio es el backend que administra disponibilidades, reservas y cancelaciones de salas. Cubre las capacidades priorizadas: consulta de disponibilidad (`@disponibilidad-salas`), creación de reservas (`HU-01`) y cancelación de reservas (`@cancelacion-reserva`).
+El sistema bajo estudio es el backend que administra disponibilidades, reservas y cancelaciones de salas. Cubre las capacidades priorizadas: consulta de disponibilidad (@disponibilidad-salas), creación de reservas (HU-01), cancelación de reservas (@cancelacion-reserva) y gestión centralizada de reservas (HU-04).
 
 ## Actores y sistemas externos
 
