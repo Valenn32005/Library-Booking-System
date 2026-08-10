@@ -1,51 +1,194 @@
-# FIUBA IS1 2026 1C - Biblioteca Turnos
+# Biblioteca Turnos
 
-Repositorio template para la implementacion end-to-end del sistema de gestion de turnos a salas de una biblioteca.
+**Trabajo Práctico Individual — Ingeniería de Software I (FIUBA)**
+**1er Cuatrimestre 2026**
 
-Cada estudiante trabaja durante toda la cursada sobre su propio repositorio derivado de este template. El repositorio es acumulativo: no se recrea por entrega, sino que evoluciona durante los cuatro ejercicios del Trabajo Práctico Individual.
+Sistema de gestión de turnos para salas de una biblioteca, desarrollado como parte del Trabajo Práctico Individual de la materia **Ingeniería de Software I** de la Facultad de Ingeniería de la Universidad de Buenos Aires (FIUBA).
 
-## Estructura
+El proyecto se desarrolla de manera incremental a lo largo de la cursada, incorporando progresivamente el análisis del dominio, requisitos, diseño UX, arquitectura, persistencia, implementación y pruebas.
 
-- `AGENTS.md`: reglas fijas de trabajo dentro del repositorio.
-- `ejercicios/`: enunciados publicados por docentes.
-- `entregas/`: manifiestos de entrega por ejercicio.
-- `docs/descubrimiento/`: entrevista, minuta, interesados e historia de dominio.
-- `docs/requisitos/`: requisitos, historias de usuario y modelo de dominio conceptual con PlantUML editable y export visual.
-- `docs/ux/`: prototipos, freeze, refinamiento UX y el scaffold de Storybook HTML en `docs/ux/storybook/`.
-- `docs/arquitectura/`: ADRs y diagramas C4.
-- `src/`: implementación backend Spring Boot.
-- `db/`: modelo ER y esquema SQL versionado.
-- `scripts/`: preflights por ejercicio; `bootstrap_quality_tools.py` + `bootstrap-quality-tools.sh` preparan `tools/quality-venv/` (Semgrep) y `tools/google-java-format.jar` de forma portable (solo Python 3 + stdlib).
-- `.github/workflows/`: validaciones automáticas.
+---
 
-## Regla de trabajo
+## 📋 Descripción
 
-Los docentes controlan `AGENTS.md`, `ejercicios/`, los archivos `*-template`, el scaffold base de Storybook (`docs/ux/storybook/index.html`), `.github/` y los scripts de validación.
+El sistema tiene como objetivo gestionar los **turnos de uso de las salas de una biblioteca**, permitiendo organizar la disponibilidad de los espacios y administrar las reservas realizadas por los usuarios.
 
-Los estudiantes crean y mantienen los artefactos vivos derivados de esos templates, además del código, pruebas y refinamientos del proyecto.
+El proyecto contempla el desarrollo **end-to-end** de la solución, desde el descubrimiento y modelado del problema hasta la implementación del backend y las validaciones automatizadas.
 
-## Convención general
+---
 
-- No ejecutar `/init` ni regenerar `AGENTS.md`.
-- No modificar archivos docentes ni archivos `*-template`.
-- Copiar o derivar cada template a su archivo vivo sin el sufijo `-template`.
-- Mantener nombres estables para los artefactos vivos: la evolución queda en git, no en el filename.
-- Antes de hacer push, ejecutar el preflight del ejercicio en curso (`scripts/preflight-ejercicio-0X.sh`; requiere **bash**, p. ej. Git Bash en Windows). En **ejercicio-03** y **ejercicio-04** el preflight ejecuta `python3 scripts/bootstrap_quality_tools.py` (JAR de \`google-java-format\` + venv con Semgrep bajo \`tools/\`), luego `./gradlew check`, formato y Semgrep (\`config/semgrep/ejercicio-03.yml\` o \`ejercicio-04.yml\`) vía \`tools/quality-tools.env\`. Requiere **Python 3** y **JDK 21**. En GitHub Actions, si el preflight falla, el job agrega un **resumen** con pasos concretos para reproducir el error en local.
-- En **ejercicio-01** y **ejercicio-02** los preflights no usan Gradle ni Semgrep; seguí las instrucciones del resumen del job o del log.
-- Entorno mínimo para el backend: JDK 21. No hace falta base de datos ni variables de entorno adicionales para el ejercicio 3; el scaffold usa Gradle Wrapper y persistencia en memoria.
+## 🏗️ Tecnologías
 
-## Feedback
+* **Java 21**
+* **Spring Boot**
+* **Gradle**
+* **JUnit** para testing
+* **Gherkin** para especificaciones y pruebas de comportamiento
+* **PlantUML** para diagramas
+* **SQL** para el modelado de datos
+* **Semgrep** para análisis estático
+* **Google Java Format** para mantener el formato del código
+* **GitHub Actions** para integración y validaciones automáticas
 
-GitHub Classroom crea un pull request especial titulado `Feedback` para que los docentes dejen comentarios sobre el trabajo.
+---
 
-Ese pull request no debe cerrarse. En repositorios recién creados suele aparecer como `#1`, pero la referencia estable es su título: `Feedback`.
+## 📁 Estructura del proyecto
 
-## Actualizaciones docentes
+```text
+.
+├── .github/
+│   └── workflows/          # Workflows de integración continua
+│
+├── config/
+│   └── semgrep/             # Configuración de análisis estático
+│
+├── db/                      # Modelo de datos y scripts SQL
+│
+├── docs/
+│   ├── descubrimiento/      # Entrevistas, interesados e historia de dominio
+│   ├── requisitos/          # Requisitos, historias de usuario y modelo de dominio
+│   ├── ux/                  # Prototipos y documentación UX
+│   └── arquitectura/       # ADRs y diagramas de arquitectura
+│
+├── ejercicios/              # Enunciados de los ejercicios de la cursada
+│
+├── entregas/                # Información y manifiestos de las entregas
+│
+├── scripts/                 # Scripts de validación y preflight
+│
+├── src/
+│   ├── main/                # Código fuente de la aplicación
+│   └── test/                # Pruebas automatizadas
+│
+├── build.gradle             # Configuración de Gradle
+├── gradlew                  # Gradle Wrapper para Linux/macOS
+├── gradlew.bat              # Gradle Wrapper para Windows
+└── README.md
+```
 
-Cuando los docentes publiquen una corrección técnica o una nueva iteración del material docente, el cambio entrará primero en `main`.
+---
 
-La operatoria esperada es:
+## 🚀 Requisitos
 
-- los docentes mergean el PR docente hacia `main`;
-- luego anuncian por Slack que hay cambios nuevos disponibles;
-- cada estudiante trae esos cambios desde `main` a su rama de trabajo antes de seguir.
+Para ejecutar el proyecto localmente se necesita:
+
+* **JDK 21**
+* **Git**
+* **Python 3** para las herramientas de calidad utilizadas en los últimos ejercicios
+* **Bash** para ejecutar los scripts de preflight
+
+No es necesario instalar Gradle manualmente, ya que el proyecto utiliza **Gradle Wrapper**.
+
+---
+
+## ▶️ Ejecución
+
+Clonar el repositorio:
+
+```bash
+git clone <URL_DEL_REPOSITORIO>
+cd 2026-1c-tpi-Valenn32005
+```
+
+Para compilar el proyecto:
+
+```bash
+./gradlew build
+```
+
+En Windows:
+
+```bash
+gradlew.bat build
+```
+
+Para ejecutar la aplicación:
+
+```bash
+./gradlew bootRun
+```
+
+---
+
+## 🧪 Tests
+
+Para ejecutar las pruebas automatizadas:
+
+```bash
+./gradlew test
+```
+
+Para ejecutar todas las verificaciones configuradas por Gradle:
+
+```bash
+./gradlew check
+```
+
+---
+
+## 🔍 Calidad de código
+
+El proyecto incorpora herramientas para automatizar controles de calidad:
+
+* **Google Java Format** para verificar el formato del código.
+* **Semgrep** para análisis estático.
+* **Gradle** para compilación y ejecución de tests.
+* **GitHub Actions** para automatizar las validaciones.
+
+Antes de realizar un `push`, se recomienda ejecutar el preflight correspondiente al ejercicio en desarrollo.
+
+Por ejemplo:
+
+```bash
+./scripts/preflight-ejercicio-04.sh
+```
+
+El preflight realiza las validaciones necesarias para detectar problemas antes de subir los cambios al repositorio.
+
+---
+
+## 📚 Documentación
+
+La documentación del proyecto se encuentra organizada dentro de `docs/`.
+
+### Descubrimiento
+
+Contiene los artefactos relacionados con el entendimiento inicial del problema:
+
+* Entrevistas.
+* Minutas.
+* Interesados.
+* Historia del dominio.
+
+### Requisitos
+
+Incluye:
+
+* Requisitos funcionales y no funcionales.
+* Historias de usuario.
+* Modelo conceptual del dominio.
+* Diagramas realizados con PlantUML.
+
+### UX
+
+Incluye los prototipos y documentación relacionados con la experiencia de usuario.
+
+### Arquitectura
+
+Contiene:
+
+* Decisiones de arquitectura.
+* ADRs (*Architecture Decision Records*).
+* Diagramas C4.
+* Documentación de las decisiones técnicas del sistema.
+
+---
+
+## 👤 Autor
+
+**Valentino García Vázquez**
+
+Ingeniería de Software I — FIUBA
+2026 — 1er Cuatrimestre
+
+---
